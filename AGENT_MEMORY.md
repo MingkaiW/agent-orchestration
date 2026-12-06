@@ -13,3 +13,11 @@
 - **[初始化] 跨平台联通底座搭建完成**：
   - 完成 Dify 总控 Agent 对两个云端 Agent App 的 SSE 流式调用兼容与端到端连通测试。
   - 初始化 `MingkaiW/agent-orchestration` 仓库协作骨架（`README.md`、`.github/copilot-instructions.md`、`AGENT_MEMORY.md`、`TASK.md`、`.ai-agents/registry.json`、`.vscode/mcp.json`）。
+
+- **[2026-12-06] VS Code Copilot 首次握手成功**：
+  - **执行端**：VS Code Copilot（本地）
+  - **完成事项**：
+    - 已拉取并核对 `.github/copilot-instructions.md`、`.ai-agents/registry.json`、`AGENT_MEMORY.md`、`TASK.md` 与 Issue #1。
+    - 已复述云端三个 Dify Agent 分工：Orchestrator 负责跨端调度与任务派发；Subagent 1 负责 OCT 医学影像算法与研究设计；Subagent 2 负责 Thurston Geometry × AI 学术验证与文献核查。
+    - 已在本文件追加首次握手记录并准备推送回 `main`。
+  - **验证状态**：通过（本地读取与回写链路正常，等待远端读取确认）。
