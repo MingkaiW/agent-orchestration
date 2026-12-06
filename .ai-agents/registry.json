@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "updated_by": "dify-orchestrator-agent",
+  "dify_base_url": "https://api.dify.ai/v1",
+  "agents": [
+    {
+      "id": "orchestrator",
+      "platform": "dify",
+      "role": "跨平台项目总控调度员（Orchestrator Agent）",
+      "responsibilities": [
+        "理解全局业务与开发需求，拆解子任务并按顺序调度云端 Dify 子 Agent",
+        "读取 GitHub 仓库中的 Copilot 配置、开发记忆与 Issues",
+        "生成结构化 TASK.md / GitHub Issue 并经用户确认后派发给本地 GitHub Copilot"
+      ],
+      "skills": ["dify-agent-bridge", "github-copilot-bridge"]
+    },
+    {
+      "id": "subagent_1",
+      "env_key_var": "DIFY_SUBAGENT_1_API_KEY",
+      "dify_app_name": "medical program",
+      "dify_app_mode": "agent",
+      "response_mode": "streaming",
+      "role": "OCT医学影像算法与研究设计助手",
+      "capabilities": [
+        "基于2D/2.5D/3D OCT医疗图像数据的深度学习任务分析",
+        "biomarker预测/分类与患者状态预测",
+        "度量学习模型架构设计、文献证据核查及无泄漏验证方案构建"
+      ]
+    },
+    {
+      "id": "subagent_2",
+      "env_key_var": "DIFY_SUBAGENT_2_API_KEY",
+      "dify_app_name_current": "physics literature review",
+      "dify_app_mode": "agent",
+      "response_mode": "streaming",
+      "role": "Thurston Geometry × AI 前沿学术科研助手",
+      "capabilities": [
+        "结合严格微分几何验证开展跨领域学术研究",
+        "任务与数据集的多保真预筛（L0–L2）与真实文献核验",
+        "系统寻找并验证七种非欧 Thurston 几何模型相对欧氏基线具备统计显著提升的应用场景"
+      ],
+      "note": "Dify 平台侧当前显示名称仍为 physics literature review，实际提示词已是 Thurston Geometry × AI 科研助手，后续可在 Dify 控制台按需手动同步名称与描述。"
+    },
+    {
+      "id": "local_copilot",
+      "platform": "vscode-github-copilot",
+      "role": "本地工程开发与代码执行 Agent",
+      "instructions_file": ".github/copilot-instructions.md",
+      "memory_file": "AGENT_MEMORY.md",
+      "task_file": "TASK.md"
+    }
+  ]
+}
