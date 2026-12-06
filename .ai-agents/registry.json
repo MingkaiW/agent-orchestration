@@ -12,7 +12,10 @@
         "读取 GitHub 仓库中的 Copilot 配置、开发记忆与 Issues",
         "生成结构化 TASK.md / GitHub Issue 并经用户确认后派发给本地 GitHub Copilot"
       ],
-      "skills": ["dify-agent-bridge", "github-copilot-bridge"]
+      "skills": [
+        "dify-agent-bridge",
+        "github-copilot-bridge"
+      ]
     },
     {
       "id": "subagent_1",
@@ -30,16 +33,15 @@
     {
       "id": "subagent_2",
       "env_key_var": "DIFY_SUBAGENT_2_API_KEY",
-      "dify_app_name_current": "physics literature review",
+      "dify_app_name": "Thurston Geometry × AI",
       "dify_app_mode": "agent",
       "response_mode": "streaming",
-      "role": "Thurston Geometry × AI 前沿学术科研助手",
+      "role": "Thurston Geometry × AI 前沿学术科研助手（research assistant）",
       "capabilities": [
+        "面向全领域跨模态任务与数据集，系统性分析、筛选并验证 Thurston 非欧几何 AI 模型相对并行 Euclidean 模型取得可复现、统计显著正提升的场景",
         "结合严格微分几何验证开展跨领域学术研究",
-        "任务与数据集的多保真预筛（L0–L2）与真实文献核验",
-        "系统寻找并验证七种非欧 Thurston 几何模型相对欧氏基线具备统计显著提升的应用场景"
-      ],
-      "note": "Dify 平台侧当前显示名称仍为 physics literature review，实际提示词已是 Thurston Geometry × AI 科研助手，后续可在 Dify 控制台按需手动同步名称与描述。"
+        "任务与数据集的多保真预筛（L0–L2）与真实文献核验"
+      ]
     },
     {
       "id": "local_copilot",
