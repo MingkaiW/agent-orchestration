@@ -25,3 +25,10 @@
 - **[2026-12-06] 云端总控（Orchestrator）配置与跨工作区全局升级**：
   - 已核验 Sub-Agent 2 新名称 `Thurston Geometry × AI` 与新 API Key（`/info`、`/parameters`、`/conversations` 均返回 HTTP 200），并同步更新仓库配置与说明文档。
   - 新增 `.ai-agents/install_global_vscode_mcp.py` 跨平台一键安装脚本，支持将 `dify-subagents-bridge` 写入 VS Code 用户级全局 `mcp.json`（兼容 Windows / macOS / Linux），并补充 `COPILOT_LOG.md` 至 `read_shared_context` 默认读取列表，支持任意单项目文件夹（如单独打开 `PINN`）直接保持跨 Agent 联通。
+
+- **[2026-12-06] Task #2 本地全局 MCP 与 Sub-Agent 2 首次业务交付完成**：
+  - **执行端**：VS Code Copilot（本地）
+  - **完成事项**：完成用户级全局 MCP/全局指令安装，移除仓库级同名 MCP 冲突，并加入 Copilot 原生全局 `mcpServers` 配置；通过 MCP 实际调用 `list_dify_agents`、`read_shared_context`、`ask_dify_agent`、`list_dify_conversations` 和 `get_dify_messages`。
+  - **跨 Agent 业务结果**：已将 `PHD topic\PINN\test exp` 的目录、模型、数据、训练设置、10-seed 指标与风险摘要传给 Sub-Agent 2；使用 `user=shared-project-session`，`conversation_id=5405763f-14eb-4218-9246-7a8793fee38d`。
+  - **后续重点**：Sub-Agent 2 建议消除 synthetic target/lift 耦合，补 wrong-geometry 与参数对齐对照；修订 S2xR product/atlas 设计；将 Sol/SL2Tilde numeric primitive 限于离线诊断，转向严格群几何层；补统计显著性、置信区间、OOD、cut locus 与数值不变量。
+  - **验证状态**：通过，所有 Dify 调用返回 HTTP 200；凭证仅通过用户环境变量或 VS Code 安全输入使用，未写入仓库。
