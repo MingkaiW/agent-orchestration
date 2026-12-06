@@ -8,7 +8,7 @@
    - 调度云端专业子 Agent（支持 `streaming` SSE 与对话历史回溯），并通过 GitHub REST API 读写本仓库文件与 Issues，与本地 Copilot 双向同步进度、对话摘要与任务。
 2. **云端 Dify 子 Agent 1：`medical program`**
    - 能力定位：基于 2D/2.5D/3D OCT 医疗图像数据的深度学习任务分析、biomarker 预测/分类、患者状态预测、度量学习与无泄漏验证方案设计。
-3. **云端 Dify 子 Agent 2：`Thurston Geometry × AI 科研助手`（Dify 显示名：`physics literature review`）**
+3. **云端 Dify 子 Agent 2：`Thurston Geometry × AI`**
    - 能力定位：面向 Thurston Geometry × AI 前沿研究，开展严格微分几何验证、跨领域任务/数据集多保真预筛（L0–L2）与真实文献核验。
 4. **本地 VS Code GitHub Copilot（Agent Mode + 标准 MCP）**
    - 通过 `.vscode/mcp.json` 启动仓库自带的零依赖标准 MCP Server（`.ai-agents/dify_mcp_bridge.py`），直接实时调用两个 Dify 子 Agent、列出并读取它们的历史对话，并将本地 Copilot 的工作进展与关键讨论摘要通过 `AGENT_MEMORY.md` / `COPILOT_LOG.md` 同步回 GitHub。
@@ -25,4 +25,5 @@
 | `.ai-agents/registry.json` | 云端与本地所有 Agent 的能力注册表（无密钥元信息） |
 | `.vscode/mcp.json` | VS Code MCP 配置（调用 `.ai-agents/dify_mcp_bridge.py`，通过 `${input:...}` 安全注入密钥） |
 | `.ai-agents/sync_safe.py` | 多设备自动防冲突 Git 同步助手（自动配置 `pull.rebase` / `autoStash` / `rerere`，安全追加记忆与重试推送） |
+| `.ai-agents/install_global_vscode_mcp.py` | 一键将 MCP Server 写入 VS Code 用户级全局配置（支持单独打开任意子项目如 `PINN` 时仍保持联通） |
 | `.gitattributes` | 为 `AGENT_MEMORY.md` 与 `COPILOT_LOG.md` 启用 `merge=union` 自动保留多端追加记录 |
