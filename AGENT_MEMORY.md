@@ -1,0 +1,15 @@
+# AGENT_MEMORY — 跨平台多 Agent 共享开发记忆
+
+> 本文件由 **云端 Dify 总控 Agent** 与 **本地 VS Code GitHub Copilot** 共同维护。任何一端开始新任务前请先读取本文件；完成阶段性工作后请追加更新。
+
+## 当前系统拓扑与连通状态
+- **GitHub 协作仓库**：`MingkaiW/agent-orchestration`（默认分支：`main`）
+- **云端总控 Agent（Orchestrator）**：已就绪，具备 `dify-agent-bridge`（支持 Agent App `streaming` SSE 自动聚合与历史回溯）和 `github-copilot-bridge` 能力。
+- **云端子 Agent 1（`medical program`，mode: `agent`）**：已连通。专注 2D/2.5D/3D OCT 医学图像深度学习研究、biomarker 预测/分类、患者状态预测与无泄漏验证设计。
+- **云端子 Agent 2（`physics literature review`，mode: `agent`）**：已连通。实际提示词定位为“Thurston Geometry × AI”前沿学术科研助手，擅长微分几何验证、跨领域任务/数据集多保真预筛（L0–L2）与文献核验。（注：Dify 平台侧显示名称/描述待用户按需手动微调，不影响调用。）
+- **本地端（VS Code GitHub Copilot）**：已初始化协作规范与 `.vscode/mcp.json` 模板，待本地拉取仓库并在弹窗/环境变量中填入 Dify API Key 后即可双向互通。
+
+## 里程碑记录
+- **[初始化] 跨平台联通底座搭建完成**：
+  - 完成 Dify 总控 Agent 对两个云端 Agent App 的 SSE 流式调用兼容与端到端连通测试。
+  - 初始化 `MingkaiW/agent-orchestration` 仓库协作骨架（`README.md`、`.github/copilot-instructions.md`、`AGENT_MEMORY.md`、`TASK.md`、`.ai-agents/registry.json`、`.vscode/mcp.json`）。
