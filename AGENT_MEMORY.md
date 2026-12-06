@@ -6,7 +6,7 @@
 - **GitHub 协作仓库**：`MingkaiW/agent-orchestration`（默认分支：`main`）
 - **云端总控 Agent（Orchestrator）**：已就绪，具备 `dify-agent-bridge`（支持 Agent App `streaming` SSE 自动聚合与历史回溯）和 `github-copilot-bridge` 能力。
 - **云端子 Agent 1（`medical program`，mode: `agent`）**：已连通。专注 2D/2.5D/3D OCT 医学图像深度学习研究、biomarker 预测/分类、患者状态预测与无泄漏验证设计。
-- **云端子 Agent 2（`physics literature review`，mode: `agent`）**：已连通。实际提示词定位为“Thurston Geometry × AI”前沿学术科研助手，擅长微分几何验证、跨领域任务/数据集多保真预筛（L0–L2）与文献核验。（注：Dify 平台侧显示名称/描述待用户按需手动微调，不影响调用。）
+- **云端子 Agent 2（`Thurston Geometry × AI`，mode: `agent`）**：已连通。定位为 `research assistant`，面向全领域跨模态任务与数据集，系统性分析、筛选并验证 Thurston 非欧几何模型相对并行 Euclidean 模型的统计显著正提升（结合微分几何验证、L0–L2 多保真预筛与文献核验）。
 - **本地端（VS Code GitHub Copilot）**：已初始化协作规范与 `.vscode/mcp.json` 模板，待本地拉取仓库并在弹窗/环境变量中填入 Dify API Key 后即可双向互通。
 
 ## 里程碑记录
@@ -21,3 +21,7 @@
     - 已复述云端三个 Dify Agent 分工：Orchestrator 负责跨端调度与任务派发；Subagent 1 负责 OCT 医学影像算法与研究设计；Subagent 2 负责 Thurston Geometry × AI 学术验证与文献核查。
     - 已在本文件追加首次握手记录并准备推送回 `main`。
   - **验证状态**：通过（本地读取与回写链路正常，等待远端读取确认）。
+
+- **[2026-12-06] 云端总控（Orchestrator）配置与跨工作区全局升级**：
+  - 已核验 Sub-Agent 2 新名称 `Thurston Geometry × AI` 与新 API Key（`/info`、`/parameters`、`/conversations` 均返回 HTTP 200），并同步更新仓库配置与说明文档。
+  - 新增 `.ai-agents/install_global_vscode_mcp.py` 跨平台一键安装脚本，支持将 `dify-subagents-bridge` 写入 VS Code 用户级全局 `mcp.json`（兼容 Windows / macOS / Linux），并补充 `COPILOT_LOG.md` 至 `read_shared_context` 默认读取列表，支持任意单项目文件夹（如单独打开 `PINN`）直接保持跨 Agent 联通。
