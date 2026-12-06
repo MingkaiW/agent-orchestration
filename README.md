@@ -24,3 +24,5 @@
 | `.ai-agents/dify_mcp_bridge.py` | 零依赖标准 stdio MCP Server，供 Copilot 直连两个 Dify 子 Agent 与历史对话 |
 | `.ai-agents/registry.json` | 云端与本地所有 Agent 的能力注册表（无密钥元信息） |
 | `.vscode/mcp.json` | VS Code MCP 配置（调用 `.ai-agents/dify_mcp_bridge.py`，通过 `${input:...}` 安全注入密钥） |
+| `.ai-agents/sync_safe.py` | 多设备自动防冲突 Git 同步助手（自动配置 `pull.rebase` / `autoStash` / `rerere`，安全追加记忆与重试推送） |
+| `.gitattributes` | 为 `AGENT_MEMORY.md` 与 `COPILOT_LOG.md` 启用 `merge=union` 自动保留多端追加记录 |
