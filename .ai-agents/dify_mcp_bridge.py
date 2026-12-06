@@ -35,9 +35,9 @@ def get_agent_configs() -> dict[str, dict[str, Any]]:
         },
         "subagent_2": {
             "alias": "thurston_geometry_ai",
-            "display_name": "Thurston Geometry × AI 科研助手（Dify显示名: physics literature review）",
+            "display_name": "Thurston Geometry × AI",
             "api_key_env": "DIFY_SUBAGENT_2_API_KEY",
-            "role": "Thurston Geometry × AI 学术科研助手（严格微分几何验证、跨领域任务/数据集多保真预筛L0-L2、真实文献核验；兼容常规物理科研文献整理）",
+            "role": "Thurston Geometry × AI 学术科研助手（research assistant：面向全领域跨模态任务与数据集，系统性分析、筛选并验证七种非欧 Thurston 几何模型相对并行 Euclidean 模型的统计显著正提升，结合严格微分几何验证、L0–L2 多保真预筛与文献核验）",
         },
     }
 
@@ -277,6 +277,7 @@ def tool_read_shared_context(args: dict[str, Any]) -> dict[str, Any]:
     repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     rel_paths = args.get("paths") or [
         "AGENT_MEMORY.md",
+        "COPILOT_LOG.md",
         "TASK.md",
         ".ai-agents/registry.json",
         ".github/copilot-instructions.md",
@@ -307,7 +308,7 @@ TOOLS = [
     },
     {
         "name": "ask_dify_agent",
-        "description": "Send a query directly to a Cloud Dify Sub-Agent (supports Dify Agent App streaming SSE automatically). Use subagent_1 for OCT medical imaging / biomarker DL tasks, or subagent_2 for Thurston Geometry x AI / physics literature verification.",
+        "description": "Send a query directly to a Cloud Dify Sub-Agent (supports Dify Agent App streaming SSE automatically). Use subagent_1 for OCT medical imaging / biomarker DL tasks, or subagent_2 for Thurston Geometry × AI research verification.",
         "inputSchema": {
             "type": "object",
             "properties": {
