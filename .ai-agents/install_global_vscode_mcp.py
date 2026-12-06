@@ -162,6 +162,8 @@ def main() -> int:
             "DIFY_BASE_URL": "https://api.dify.ai/v1",
             "DIFY_SUBAGENT_1_API_KEY": "${env:DIFY_SUBAGENT_1_API_KEY}",
             "DIFY_SUBAGENT_2_API_KEY": "${env:DIFY_SUBAGENT_2_API_KEY}",
+            "PYTHONUTF8": "1",
+            "PYTHONIOENCODING": "utf-8",
         }
     else:
         inputs = cfg.setdefault("inputs", [])
@@ -181,6 +183,8 @@ def main() -> int:
             "DIFY_BASE_URL": "https://api.dify.ai/v1",
             "DIFY_SUBAGENT_1_API_KEY": "${input:dify_subagent_1_api_key}",
             "DIFY_SUBAGENT_2_API_KEY": "${input:dify_subagent_2_api_key}",
+            "PYTHONUTF8": "1",
+            "PYTHONIOENCODING": "utf-8",
         }
 
     servers["dify-subagents-bridge"] = {
