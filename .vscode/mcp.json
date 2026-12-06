@@ -14,22 +14,14 @@
     }
   ],
   "servers": {
-    "dify-medical-program": {
+    "dify-subagents-bridge": {
       "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "dify-mcp-server"],
+      "command": "python3",
+      "args": ["${workspaceFolder}/.ai-agents/dify_mcp_bridge.py"],
       "env": {
         "DIFY_BASE_URL": "https://api.dify.ai/v1",
-        "DIFY_API_KEY": "${input:dify_subagent_1_api_key}"
-      }
-    },
-    "dify-thurston-geometry-ai": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "dify-mcp-server"],
-      "env": {
-        "DIFY_BASE_URL": "https://api.dify.ai/v1",
-        "DIFY_API_KEY": "${input:dify_subagent_2_api_key}"
+        "DIFY_SUBAGENT_1_API_KEY": "${input:dify_subagent_1_api_key}",
+        "DIFY_SUBAGENT_2_API_KEY": "${input:dify_subagent_2_api_key}"
       }
     }
   }
