@@ -1,0 +1,36 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "dify_subagent_1_api_key",
+      "description": "Dify Sub-Agent 1 (medical program) API Key",
+      "password": true
+    },
+    {
+      "type": "promptString",
+      "id": "dify_subagent_2_api_key",
+      "description": "Dify Sub-Agent 2 (Thurston Geometry x AI) API Key",
+      "password": true
+    }
+  ],
+  "servers": {
+    "dify-medical-program": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "dify-mcp-server"],
+      "env": {
+        "DIFY_BASE_URL": "https://api.dify.ai/v1",
+        "DIFY_API_KEY": "${input:dify_subagent_1_api_key}"
+      }
+    },
+    "dify-thurston-geometry-ai": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "dify-mcp-server"],
+      "env": {
+        "DIFY_BASE_URL": "https://api.dify.ai/v1",
+        "DIFY_API_KEY": "${input:dify_subagent_2_api_key}"
+      }
+    }
+  }
+}
