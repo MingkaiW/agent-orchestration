@@ -25,5 +25,25 @@
 | `.ai-agents/registry.json` | 云端与本地所有 Agent 的能力注册表（无密钥元信息） |
 | `.vscode/mcp.json` | VS Code MCP 配置（调用 `.ai-agents/dify_mcp_bridge.py`，通过 `${input:...}` 安全注入密钥） |
 | `.ai-agents/sync_safe.py` | 多设备自动防冲突 Git 同步助手（自动配置 `pull.rebase` / `autoStash` / `rerere`，安全追加记忆与重试推送） |
+| `.ai-agents/start_work.sh` | 开工一键脚本：执行 `pre-work` 并输出 `AGENT_MEMORY.md` / `COPILOT_LOG.md` / `TASK.md` 最新片段 |
+| `.ai-agents/end_work.sh` | 收工一键脚本：固定设备名回写，并强制 `--log` 携带 `--user` 与 `--conversation-id` |
 | `.ai-agents/install_global_vscode_mcp.py` | 一键将 MCP Server 写入 VS Code 用户级全局配置（支持单独打开任意子项目如 `PINN` 时仍保持联通） |
 | `.gitattributes` | 为 `AGENT_MEMORY.md` 与 `COPILOT_LOG.md` 启用 `merge=union` 自动保留多端追加记录 |
+
+## 开工/收工最小操作（Office-PC）
+
+```bash
+# 开工或切换设备后
+bash .ai-agents/start_work.sh
+
+# 收工或切换设备前
+bash .ai-agents/end_work.sh \
+  --memory "本机代码/实验里程碑..." \
+  --log "向 subagent_x 咨询摘要" \
+  --user "shared-project-session" \
+  --conversation-id "<conversation_id>"
+```
+
+仓库内也提供了 VS Code 任务（见 `.vscode/tasks.json`）：
+- `Copilot: pre-work sync + read memory`
+- `Copilot: post-work writeback (Office-PC)`

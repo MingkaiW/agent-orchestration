@@ -40,9 +40,14 @@
 每次完成 `TASK.md` / Issue 任务，或在当前设备结束一次重要技术讨论后，默认自动执行以下防冲突回写流程：
 1. 在记录中明确标注**当前设备与客户端标识**（固定为 `VS Code Copilot @ Lab-PC` 或 `VS Code Copilot @ Office-PC`）。
 2. 将里程碑进展追加至 `AGENT_MEMORY.md`，将关键对话结论、使用的 `user` 与 `conversation_id` 追加至 `COPILOT_LOG.md`。
-3. 优先使用安全同步脚本完成先拉后推（自带一次失败重试）：
+3. 优先使用安全同步脚本完成先拉后推（自带一次失败重试）。若写入 `COPILOT_LOG.md`，必须携带 `device + user + conversation_id`：
    ```bash
-   python .ai-agents/sync_safe.py post-work --device "VS Code Copilot @ Office-PC" --memory "..." --log "..."
+   python .ai-agents/sync_safe.py post-work \
+     --device "VS Code Copilot @ Office-PC" \
+     --memory "本机代码/实验里程碑..." \
+     --log "向 subagent_x 咨询摘要..." \
+     --user "shared-project-session" \
+     --conversation-id "<conversation_id>"
    ```
-   *(若在 `Lab-PC` 上则替换为 `VS Code Copilot @ Lab-PC`；如需连带提交其他代码修改可加 `--add-all`)*。
+   *(若在 `Lab-PC` 上则替换为 `VS Code Copilot @ Lab-PC`；如需连带提交其他代码修改可加 `--add-all`；也可通过 `bash .ai-agents/end_work.sh ...` 调用同等流程。)*
 4. 如对应任务来自 `TASK.md` 或某个 GitHub Issue，同步更新任务状态并在 Issue 中回复验收结果。

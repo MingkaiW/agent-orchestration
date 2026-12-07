@@ -66,6 +66,12 @@ def append_entry(target_rel: str, device: str, summary: str, status: str = "") -
     return block
 
 
+def build_log_summary(log_text: str, user: str, conversation_id: str) -> str:
+    lines = [log_text.strip()]
+    lines.append(f"咨询上下文：user={user.strip()}, conversation_id={conversation_id.strip()}")
+    return "\n".join(lines)
+
+
 def cmd_pre_work(args) -> int:
     out = sync_pull()
     print(out)
@@ -86,7 +92,20 @@ def cmd_post_work(args) -> int:
     if args.memory:
         append_entry("AGENT_MEMORY.md", device, args.memory, args.status or "已完成")
     if args.log:
-        append_entry("COPILOT_LOG.md", device, args.log, args.status or "已同步")
+        if not args.user.strip() or not args.conversation_id.strip():
+            print(
+                {
+                    "error": "missing required context for --log",
+                    "detail": "please provide both --user and --conversation-id when using --log",
+                }
+            )
+            return 1
+        append_entry(
+            "COPILOT_LOG.md",
+            device,
+            build_log_summary(args.log, args.user, args.conversation_id),
+            args.status or "已同步",
+        )
 
     # 3. Stage changes
     if args.add_all:
@@ -126,6 +145,12 @@ def main() -> int:
     p_post.add_argument("--device", default="", help="Device label, e.g. 'VS Code Copilot @ MacBook'")
     p_post.add_argument("--memory", default="", help="Entry to append to AGENT_MEMORY.md")
     p_post.add_argument("--log", default="", help="Entry to append to COPILOT_LOG.md")
+    p_post.add_argument("--user", default="", help="Dify conversation user, required when using --log")
+    p_post.add_argument(
+        "--conversation-id",
+        default="",
+        help="Dify conversation_id, required when using --log",
+    )
     p_post.add_argument("--status", default="", help="Verification/sync status")
     p_post.add_argument("--message", default="", help="Commit message")
     p_post.add_argument("--add-all", action="store_true", help="Stage all working tree changes before commit")

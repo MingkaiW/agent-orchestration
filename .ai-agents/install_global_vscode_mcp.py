@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Cross-platform installer to register `dify-subagents-bridge` into VS Code User-level
-global `mcp.json` (and optional User instructions), so Copilot keeps full access
+Cross-platform installer to register `dify-subagents-bridge` into Copilot or VS Code
+User-level global MCP configuration (and optional User instructions), so Copilot keeps full access
 to Cloud Dify Sub-Agents & shared context even when opening a single sub-project
 folder (e.g. PINN / Medical project / Symplectic ML) instead of research.code-workspace.
 
@@ -31,6 +31,13 @@ def detect_vscode_user_dir(insiders: bool = False) -> Path:
     xdg = os.environ.get("XDG_CONFIG_HOME")
     base = Path(xdg) if xdg else (home / ".config")
     return base / app_name / "User"
+
+
+def detect_copilot_home() -> Path:
+    configured = os.environ.get("COPILOT_HOME")
+    if configured:
+        return Path(configured).expanduser()
+    return Path.home() / ".copilot"
 
 
 def strip_json_comments(text: str) -> str:
@@ -112,9 +119,14 @@ applyTo: '**'
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Install dify-subagents-bridge into VS Code User global mcp.json"
+        description="Install dify-subagents-bridge into global MCP configuration"
     )
     parser.add_argument("--insiders", action="store_true", help="Target VS Code Insiders")
+    parser.add_argument(
+        "--copilot-global",
+        action="store_true",
+        help="Write Copilot-native ~/.copilot/mcp-config.json instead of legacy VS Code mcp.json",
+    )
     parser.add_argument(
         "--python",
         default=sys.executable,
@@ -144,8 +156,8 @@ def main() -> int:
         print(f"Error: {bridge_script} not found.", file=sys.stderr)
         return 1
 
-    user_dir = detect_vscode_user_dir(insiders=args.insiders)
-    mcp_path = user_dir / "mcp.json"
+    user_dir = detect_copilot_home() if args.copilot_global else detect_vscode_user_dir(args.insiders)
+    mcp_path = user_dir / ("mcp-config.json" if args.copilot_global else "mcp.json")
 
     try:
         cfg = load_json_lenient(mcp_path)
@@ -156,15 +168,22 @@ def main() -> int:
     if not isinstance(cfg, dict):
         cfg = {}
 
-    servers = cfg.setdefault("servers", {})
+    server_section = "mcpServers" if args.copilot_global else "servers"
+    servers = cfg.setdefault(server_section, {})
     if args.use_env_vars:
+        key_1_ref = "${DIFY_SUBAGENT_1_API_KEY}" if args.copilot_global else "${env:DIFY_SUBAGENT_1_API_KEY}"
+        key_2_ref = "${DIFY_SUBAGENT_2_API_KEY}" if args.copilot_global else "${env:DIFY_SUBAGENT_2_API_KEY}"
         env_block = {
             "DIFY_BASE_URL": "https://api.dify.ai/v1",
-            "DIFY_SUBAGENT_1_API_KEY": "${env:DIFY_SUBAGENT_1_API_KEY}",
-            "DIFY_SUBAGENT_2_API_KEY": "${env:DIFY_SUBAGENT_2_API_KEY}",
+            "DIFY_SUBAGENT_1_API_KEY": key_1_ref,
+            "DIFY_SUBAGENT_2_API_KEY": key_2_ref,
             "PYTHONUTF8": "1",
             "PYTHONIOENCODING": "utf-8",
         }
+    elif args.copilot_global:
+        raise SystemExit(
+            "Copilot-native configuration does not support ${input:...}; pass --use-env-vars."
+        )
     else:
         inputs = cfg.setdefault("inputs", [])
         ensure_input(inputs, {
@@ -193,12 +212,14 @@ def main() -> int:
         "args": [str(bridge_script)],
         "env": env_block,
     }
+    if args.copilot_global:
+        servers["dify-subagents-bridge"]["tools"] = ["*"]
 
-    prompts_dir = user_dir / "prompts"
+    prompts_dir = detect_vscode_user_dir(args.insiders) / "prompts"
     inst_path = prompts_dir / "dify-orchestration-global.instructions.md"
 
     if args.dry_run:
-        print(f"[DRY-RUN] Target mcp.json: {mcp_path}")
+        print(f"[DRY-RUN] Target MCP config: {mcp_path}")
         print(json.dumps(cfg, ensure_ascii=False, indent=2))
         if args.with_user_instructions:
             print(f"\n[DRY-RUN] Target instructions: {inst_path}")
@@ -207,12 +228,12 @@ def main() -> int:
 
     user_dir.mkdir(parents=True, exist_ok=True)
     if mcp_path.exists():
-        backup = mcp_path.with_suffix(".json.bak")
+        backup = mcp_path.with_suffix(mcp_path.suffix + ".bak")
         shutil.copy2(mcp_path, backup)
-        print(f"Backed up existing mcp.json -> {backup}")
+        print(f"Backed up existing MCP config -> {backup}")
 
     mcp_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Updated VS Code User global MCP config: {mcp_path}")
+    print(f"Updated global MCP config: {mcp_path}")
 
     if args.with_user_instructions:
         prompts_dir.mkdir(parents=True, exist_ok=True)
@@ -222,7 +243,7 @@ def main() -> int:
         )
         print(f"Installed User-level Copilot instructions: {inst_path}")
 
-    print("Done. Reload VS Code window (or restart MCP server in MCP view) to activate globally.")
+    print("Done. Restart the host that launches Copilot to activate the configuration.")
     return 0
 
 
