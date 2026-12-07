@@ -38,3 +38,17 @@
     - Sol/SL2Tilde 的 numeric local primitive 适合作为离线几何诊断，不宜直接作为训练层；优先转向群相对变换、左不变标架和 group Exp/Log/retraction。
     - 下一阶段优先建立真实几何距离/多中心能量任务、L0-L1 统计预筛、Paired significance/CI、参数量与训练预算对齐、OOD/chart boundary/cut locus、数值不变量与消融矩阵。
   - **验证状态**：通过；未写入任何 API Key 或 Token。
+
+- **[2026-12-07] Task #3：回传 Task #2 query 的 UTF-8 无损文本**
+  - **执行端**：VS Code Copilot @ Lab-PC（Windows，本地）
+  - **执行内容**：
+    - 运行 `python .ai-agents/sync_safe.py pre-work` 拉取 `main`。
+    - 读取 `TASK.md` 的 Task #3 与 Issue #3。
+    - 核验用户级全局 `mcp.json` 后，补齐 `dify-subagents-bridge.env`：
+      - `PYTHONUTF8=1`
+      - `PYTHONIOENCODING=utf-8`
+    - 从 Dify 历史会话骨架（`conversation_id=5405763f-14eb-4218-9246-7a8793fee38d`）与本地任务上下文进行忠实重构，生成 `handoffs/task2_pinn_query_utf8.md`，并完成编码自检（四连问号=0）。
+    - 已将同一份完整 UTF-8 文本直接评论到 Issue #3，供总控直接拼接报告。
+  - **结果**：
+    - Git 提交：`docs(copilot): upload intact UTF-8 query text for Task #2 report`
+    - Issue #3 评论链接：`https://github.com/MingkaiW/agent-orchestration/issues/3#issuecomment-7467760825`

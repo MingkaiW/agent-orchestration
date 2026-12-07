@@ -32,3 +32,12 @@
   - **跨 Agent 业务结果**：已将 `PHD topic\PINN\test exp` 的目录、模型、数据、训练设置、10-seed 指标与风险摘要传给 Sub-Agent 2；使用 `user=shared-project-session`，`conversation_id=5405763f-14eb-4218-9246-7a8793fee38d`。
   - **后续重点**：Sub-Agent 2 建议消除 synthetic target/lift 耦合，补 wrong-geometry 与参数对齐对照；修订 S2xR product/atlas 设计；将 Sol/SL2Tilde numeric primitive 限于离线诊断，转向严格群几何层；补统计显著性、置信区间、OOD、cut locus 与数值不变量。
   - **验证状态**：通过，所有 Dify 调用返回 HTTP 200；凭证仅通过用户环境变量或 VS Code 安全输入使用，未写入仓库。
+
+- **[2026-12-07] Task #3 UTF-8 查询文本回传完成**：
+  - **执行端**：VS Code Copilot @ Lab-PC（Windows，本地）
+  - **完成事项**：
+    - 已执行 `python .ai-agents/sync_safe.py pre-work` 并拉取 `main` 最新内容。
+    - 已核验并修复本机全局 `mcp.json`：`dify-subagents-bridge.env` 已包含 `PYTHONUTF8=1` 与 `PYTHONIOENCODING=utf-8`。
+    - 已将 Task #2 发给 Sub-Agent 2 的 query 以“忠实重构”方式无损回写到 `handoffs/task2_pinn_query_utf8.md`（UTF-8，无四连问号乱码）。
+    - 已在 Issue #3 发布同内容评论用于总控直接读取拼接报告。
+  - **验证状态**：通过（`main` 已推送，Issue #3 已回写）。
