@@ -57,3 +57,8 @@
   - Task #4连通性补充：对subagent_1执行测试问答返回401 unauthorized（Access token is invalid），本机环境变量DIFY_SUBAGENT_1_API_KEY/DIFY_SUBAGENT_2_API_KEY当前缺失，待在Office-PC系统环境中配置有效密钥后复测。
   - 咨询上下文：user=vscode-copilot-officepc, conversation_id=unavailable-401-unauthorized
   - **状态**：已完成打卡并待密钥复测
+
+- **[2026-12-07 17:55 UTC] VS Code Copilot @ Office-PC**：
+  - Task #4复测问答：向subagent_2发送连通性测试，回复“Office-PC MCP connected”；message_id=a3f2336a-6a4b-49fa-b540-5f928915b3c4。补充：subagent_1当前仍返回401，建议单独核验对应API key。
+  - 咨询上下文：user=vscode-copilot-officepc, conversation_id=2177ca91-b911-432e-8441-a0c220fbc62f
+  - **状态**：已复测并推送

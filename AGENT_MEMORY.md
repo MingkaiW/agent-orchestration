@@ -45,3 +45,7 @@
 - **[2026-12-07 17:00 UTC] VS Code Copilot @ Office-PC**：
   - Task #4执行：已完成pre-work拉取与本地git防冲突配置核验；已读取copilot-instructions与TASK；已检查并补齐用户级mcp.json的PYTHONUTF8=1与PYTHONIOENCODING=utf-8，且Python/bridge路径有效；已调用list_dify_agents与read_shared_context。
   - **状态**：已完成打卡并待密钥复测
+
+- **[2026-12-07 17:55 UTC] VS Code Copilot @ Office-PC**：
+  - Task #4复测：已用user=vscode-copilot-officepc完成ask_dify_agent连通性验证；subagent_2调用成功并返回真实conversation_id=2177ca91-b911-432e-8441-a0c220fbc62f；全局mcp.json UTF-8配置保持有效。
+  - **状态**：已复测并推送
